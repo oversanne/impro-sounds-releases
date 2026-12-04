@@ -3,195 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impro Sounds - Professional Audio Management</title>
-    <style>
-        :root {
-            --primary: #FF7B00;
-            --secondary: #00B4D8;
-            --bg: #0B0E14;
-            --text: #F8F9FA;
-            --card: #151A23;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(255, 123, 0, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(0, 180, 216, 0.08), transparent 25%);
-        }
-
-        .container {
-            background: var(--card);
-            padding: 4rem;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.1);
-            max-width: 600px;
-            width: 100%;
-            animation: fadeUp 0.8s ease-out;
-        }
-
-        .logo {
-            width: 250px;
-            height: auto;
-            margin-bottom: 2rem;
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--text) 0%, #A0AEC0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            font-size: 1.1rem;
-            color: #A0AEC0;
-            margin-bottom: 2.5rem;
-            line-height: 1.6;
-        }
-
-        .download-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--primary) 0%, #FF9500 100%);
-            color: white;
-            text-decoration: none;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px -10px var(--primary);
-            opacity: 0.5;
-            pointer-events: none;
-        }
-
-        .download-btn.ready {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .download-btn.ready:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px -10px var(--primary);
-        }
-
-        .version-info {
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            color: #718096;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .features {
-            margin-top: 3rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            text-align: left;
-        }
-
-        .feature {
-            background: rgba(255,255,255,0.03);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .feature h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--secondary);
-        }
-
-        .feature p {
-            font-size: 0.9rem;
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 600px) {
-            .features { grid-template-columns: 1fr; }
-            .container { padding: 2rem; }
-        }
-    </style>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090C12">
+    <title>ImproSounds — La régie son macOS pour l'improvisation</title>
+    <meta name="description" content="Application macOS gratuite pour piloter musiques, bruitages et jingles en direct : jusqu'à 4 lecteurs, fade-outs instantanés, pré-écoute casque et découpe audio.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://impro-sounds.delcedo.com/">
+    <meta property="og:title" content="ImproSounds — La régie son macOS pour l'improvisation">
+    <meta property="og:description" content="Multi-lecteurs, fade-outs fluides, sortie casque dédiée, bibliothèque Freesound/YouTube et raccourcis clavier taillés pour le direct.">
+    <meta property="og:image" content="https://impro-sounds.delcedo.com/logo.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
 
-    <div class="container">
-        <img src="logo.png" alt="Impro Sounds Logo" class="logo">
-        <h1>Impro Sounds</h1>
-        <p>L'application macOS ultime pour la gestion audio en temps réel de vos spectacles, podcasts et événements.</p>
-
-        <a href="#" class="download-btn" id="downloadBtn">Vérification de la version...</a>
-        <div class="version-info" id="versionInfo">Connexion au serveur de mise à jour...</div>
-
-        <div class="features">
-            <div class="feature">
-                <h3>🎛️ Routing Audio</h3>
-                <p>Assignez facilement vos flux vers n'importe quelle carte son ou sortie matérielle indépendante.</p>
-            </div>
-            <div class="feature">
-                <h3>🚀 Live Performance</h3>
-                <p>Contrôle réactif avec fade-out automatiques, navigation rapide au clavier et duplication d'espace.</p>
-            </div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="Accueil ImproSounds">
+                <span class="brand-badge"><img src="icon.png" alt="" width="28" height="28"></span>
+                <span class="brand-wordmark"><strong>impro</strong><span>sounds</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigation principale">
+                <a href="#features">Fonctionnalités</a>
+                <a href="#shortcuts">Raccourcis</a>
+                <a href="#install">Installation</a>
+            </nav>
+            <a class="btn btn-sm btn-primary is-loading" href="appcast.xml" data-download-link aria-disabled="true">Télécharger</a>
         </div>
-    </div>
+    </header>
 
-    <script>
-        // Fetch appcast.xml to get the latest release dynamically!
-        fetch('appcast.xml')
-            .then(response => {
-                if (!response.ok) throw new Error("Appcast not found");
-                return response.text();
-            })
-            .then(str => new window.DOMParser().parseFromString(str, "text/xml"))
-            .then(data => {
-                const items = data.querySelectorAll('item');
-                if (items.length > 0) {
-                    const latest = items[0];
-                    const enclosure = latest.querySelector('enclosure');
-                    
-                    // Récupère la version via le tag title (généré par Sparkle)
-                    const titleNode = latest.querySelector('title');
-                    const version = titleNode ? titleNode.textContent : 'Inconnue';
-                    
-                    const url = enclosure.getAttribute('url');
-                    
-                    const btn = document.getElementById('downloadBtn');
-                    btn.href = url;
-                    btn.textContent = 'Télécharger pour macOS';
-                    btn.classList.add('ready');
+    <main id="main">
+        <section id="top" class="hero container">
+            <div class="hero-copy">
+                <p class="eyebrow">Gratuit • Natif macOS 14+ • Mises à jour automatiques</p>
+                <h1>La régie son taillée pour <span class="accent-text">l'improvisation.</span></h1>
+                <p class="lead">Enchaînez musiques, ambiances et jingles à la volée. Multi-lecteurs, fade-outs instantanés, pré-écoute au casque et découpe audio intégrée : tout répond au clavier sans quitter la scène des yeux.</p>
+                <div class="hero-actions">
+                    <a id="heroDownloadBtn" class="btn btn-lg btn-primary is-loading" href="appcast.xml" data-download-link aria-disabled="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                        <span class="btn-label">Vérification de la version…</span>
+                    </a>
+                    <a class="btn btn-lg btn-secondary" href="#features">Fonctionnalités</a>
+                </div>
+                <p id="releaseMeta" class="release-meta" aria-live="polite">Connexion au flux de mise à jour…</p>
+            </div>
 
-                    document.getElementById('versionInfo').textContent = 'Version ' + version + ' - Requires macOS 14.0+';
-                } else {
-                    throw new Error("No items in appcast");
-                }
-            })
-            .catch(err => {
-                console.log("Appcast parse error:", err);
-                document.getElementById('versionInfo').textContent = 'Aucune version publique publiée pour le moment.';
-                document.getElementById('downloadBtn').textContent = 'Bientôt disponible';
-            });
-    </script>
+            <div class="stage-preview" aria-label="Aperçu interactif de la régie ImproSounds">
+                <div class="window-chrome">
+                    <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="window-title">ImproSounds — Régie live</span>
+                    <button type="button" class="panic-btn" data-action="panic" title="Tout couper (Échap)">
+                        <kbd>Échap</kbd> Tout couper
+                    </button>
+                </div>
+
+                <div class="deck-card" id="previewDeck">
+                    <div class="deck-main">
+                        <div class="deck-controls">
+                            <button type="button" class="ctrl-btn" data-action="reset" title="Retour au début (R)">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                                <kbd>R</kbd>
+                            </button>
+                            <button type="button" class="ctrl-btn ctrl-play" data-action="toggle" title="Lecture / Fade-out &amp; Pause (Espace)">
+                                <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+                                <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                                <kbd>Espace</kbd>
+                            </button>
+                            <button type="button" class="ctrl-btn" data-action="next" title="Passer au titre suivant (⌫)">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4v16l10-8zm12 0h2v16h-2z"/></svg>
+                                <kbd>⌫</kbd>
+                            </button>
+                        </div>
+
+                        <div class="deck-info">
+                            <div class="deck-status-row">
+                                <span class="deck-number">1</span>
+                                <span class="deck-status" id="deckStatus">EN LECTURE</span>
+                                <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                            </div>
+                            <p class="deck-track" id="deckTitle">Entrée joueurs — Fanfare</p>
+                            <div class="progress-row">
+                                <span class="timecode" id="deckElapsed">00:18</span>
+                                <div class="progress-track"><div class="progress-fill" id="deckProgress"></div></div>
+                                <span class="timecode" id="deckRemaining">-00:36</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="queue-box">
+                        <div class="queue-label">FILE D'ATTENTE</div>
+                        <div class="queue-row" id="queueNextRow">
+                            <span class="queue-title" id="queueNextTitle">2. Course-poursuite</span>
+                            <span class="queue-meta" id="queueNextDuration">01:12</span>
+                            <button type="button" class="next-play-btn" data-action="next-play" title="Lancer le suivant immédiatement (N)">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+                                <kbd>N</kbd>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tiles-grid" id="previewTiles" role="list" aria-label="Pistes de démonstration"></div>
+                <p class="preview-hint">Aperçu interactif — cliquez sur les contrôles ou un son pour simuler la régie.</p>
+            </div>
+        </section>
+
+        <section class="highlights container" aria-label="Points clés">
+            <div class="highlight-card">
+                <span class="highlight-kpi">Jusqu'à 4 lecteurs</span>
+                <p>Enchaînements immédiats et fade-outs en arrière-plan pour ne jamais bloquer le régisseur.</p>
+            </div>
+            <div class="highlight-card">
+                <span class="highlight-kpi">Sortie casque dédiée</span>
+                <p>Pré-écoutez un bruitage sur votre carte son ou casque sans rien envoyer dans la sono salle.</p>
+            </div>
+            <div class="highlight-card">
+                <span class="highlight-kpi">100 % pilotable au clavier</span>
+                <p>Raccourcis directs, zéro bip système parasite et annulation complète via <kbd>⌘Z</kbd>.</p>
+            </div>
+        </section>
+
+        <section id="features" class="section container">
+            <div class="section-head">
+                <h2>Conçu pour le rythme du spectacle vivant</h2>
+                <p>Chaque détail d'ImproSounds répond à un besoin concret en cabine son ou sur le bord du plateau.</p>
+            </div>
+            <div class="bento-grid">
+                <article class="bento-card">
+                    <div class="bento-icon icon-blue" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </div>
+                    <h3>Multi-lecteurs &amp; fade-outs instantanés</h3>
+                    <p>Superposez jusqu'à 4 lecteurs indépendants avec file d'attente et enchaînement automatique. Dès qu'un fade commence, le lecteur est libre pour le morceau suivant.</p>
+                </article>
+                <article class="bento-card">
+                    <div class="bento-icon icon-teal" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    </div>
+                    <h3>Pré-écoute au casque séparée</h3>
+                    <p>Assignez une sortie matérielle distincte pour vérifier un titre ou caler un départ pendant qu'une ambiance tourne dans la salle.</p>
+                </article>
+                <article class="bento-card">
+                    <div class="bento-icon icon-gold" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3>Jingles, favoris &amp; repères visuels</h3>
+                    <p>Déclenchez des jingles en un clic par-dessus la musique, épinglez vos sons fétiches et repérez d'un coup d'œil les titres déjà joués.</p>
+                </article>
+                <article class="bento-card">
+                    <div class="bento-icon icon-orange" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3>Freesound, YouTube &amp; découpe intégrée</h3>
+                    <p>Recherchez un bruitage en ligne ou importez une vidéo YouTube, puis découpez l'extrait exact sur la forme d'onde sans quitter l'application.</p>
+                </article>
+                <article class="bento-card">
+                    <div class="bento-icon icon-blue" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h3>Dossiers, recherche &amp; glisser-déposer</h3>
+                    <p>Organisez plusieurs espaces de travail, filtrez instantanément tous vos dossiers, créez des sous-dossiers et glissez les sons directement sur un lecteur.</p>
+                </article>
+                <article class="bento-card">
+                    <div class="bento-icon icon-teal" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Fiable sur scène &amp; natif Swift</h3>
+                    <p>Application macOS native signée et notarisée Apple, avec historique d'annulation complet <span class="nowrap">(<kbd>⌘Z</kbd>)</span> et mises à jour intégrées via Sparkle.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="shortcuts" class="section container">
+            <div class="section-head">
+                <h2>Des réflexes instantanés au clavier</h2>
+                <p>Gardez la main sur les touches essentielles pour réagir à la seconde près sur scène.</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-item"><kbd>Espace</kbd><span>Lecture ou fade-out &amp; pause</span></div>
+                <div class="shortcut-item"><kbd>N</kbd><span>Passer au suivant et lancer la lecture</span></div>
+                <div class="shortcut-item"><kbd>⌫</kbd><span>Passer au titre suivant de la file</span></div>
+                <div class="shortcut-item"><kbd>R</kbd><span>Revenir au début du morceau (00:00)</span></div>
+                <div class="shortcut-item"><kbd>⇧ Espace</kbd><span>Pré-écouter le son au casque</span></div>
+                <div class="shortcut-item"><kbd>Échap</kbd><span>Tout couper (2e appui : arrêt net)</span></div>
+                <div class="shortcut-item"><kbd>⌘ I</kbd><span>Chercher un bruitage ou importer YouTube</span></div>
+                <div class="shortcut-item"><kbd>⌘ Z</kbd><span>Annuler la dernière action sur un lecteur</span></div>
+            </div>
+        </section>
+
+        <section id="install" class="section container">
+            <div class="section-head">
+                <h2>Prêt en trois gestes</h2>
+                <p>Aucune dépendance complexe : décompressez, glissez dans Applications et chargez vos sons.</p>
+            </div>
+            <ol class="steps-grid">
+                <li class="step-card">
+                    <span class="step-num">1</span>
+                    <h3>Téléchargez l'archive</h3>
+                    <p>Récupérez la dernière version signée et notarisée par Apple, compatible macOS 14 Sonoma et versions suivantes.</p>
+                </li>
+                <li class="step-card">
+                    <span class="step-num">2</span>
+                    <h3>Déposez dans Applications</h3>
+                    <p>Décompressez le fichier ZIP puis glissez <code>ImproSounds.app</code> dans votre dossier Applications.</p>
+                </li>
+                <li class="step-card">
+                    <span class="step-num">3</span>
+                    <h3>Ouvrez vos dossiers audio</h3>
+                    <p>Sélectionnez vos playlists locales (MP3, WAV, M4A, AAC, FLAC…) et lancez votre premier spectacle.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="community container">
+            <div class="community-card">
+                <div class="community-brand">
+                    <img src="logo.png" alt="ImproSounds" width="180" height="141">
+                </div>
+                <div class="community-copy">
+                    <h2>Développé pour la scène par Ch'Nord Impro</h2>
+                    <p>ImproSounds est distribué gratuitement pour les troupes d'improvisation, régisseurs et spectacles. Vous pouvez soutenir le projet ou découvrir la troupe.</p>
+                    <div class="community-actions">
+                        <a class="btn btn-md btn-primary is-loading" href="appcast.xml" data-download-link aria-disabled="true">Télécharger ImproSounds</a>
+                        <a class="btn btn-md btn-secondary" href="https://www.paypal.com/donate/?hosted_button_id=CN7YKRCUDXGZU" target="_blank" rel="noopener noreferrer">Faire un don (PayPal)</a>
+                        <a class="btn btn-md btn-ghost" href="https://www.chnordimpro.com" target="_blank" rel="noopener noreferrer">Visiter chnordimpro.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        <div class="footer-brand">
+            <span class="brand-badge small"><img src="icon.png" alt="" width="20" height="20"></span>
+            <span>ImproSounds — Application macOS 14.0+</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://www.chnordimpro.com" target="_blank" rel="noopener noreferrer">Ch'Nord Impro</a>
+            <a href="https://www.paypal.com/donate/?hosted_button_id=CN7YKRCUDXGZU" target="_blank" rel="noopener noreferrer">Soutenir via PayPal</a>
+            <a href="appcast.xml">Flux Sparkle (appcast.xml)</a>
+        </div>
+    </footer>
 </body>
 </html>
