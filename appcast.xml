@@ -3,6 +3,14 @@
     <channel>
         <title>ImproSounds</title>
         <item>
+            <title>1.1</title>
+            <pubDate>Fri, 04 Dec 2026 21:53:44 +0100</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.1_b9.zip" length="3678223" type="application/octet-stream" sparkle:edSignature="VAIMajbkbO0sZ1vD4ALU2y10BoMhQPuPC7eP+MB0cQE21Ygtc6DunoeGrXq4Lst3BzrvPz3E4XjswJfHcjTGDQ=="/>
+        </item>
+        <item>
             <title>1.0</title>
             <pubDate>Sun, 10 May 2026 18:24:49 +0200</pubDate>
             <sparkle:version>1</sparkle:version>
