@@ -4,6 +4,14 @@
         <title>ImproSounds</title>
         <item>
             <title>1.1</title>
+            <pubDate>Sun, 06 Dec 2026 01:45:38 +0100</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.1_b11.zip" length="4940924" type="application/octet-stream" sparkle:edSignature="JyI0oOywytS+liyWpAXDG8NQVqjBlrrtMjJePoDpmEFiD3IsujwvbbTOw3H41DOnctdeEpMJZb3EJ6/YFx9JCw=="/>
+        </item>
+        <item>
+            <title>1.1</title>
             <pubDate>Sun, 06 Dec 2026 01:27:43 +0100</pubDate>
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
@@ -17,14 +25,6 @@
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.1_b9.zip" length="3678223" type="application/octet-stream" sparkle:edSignature="VAIMajbkbO0sZ1vD4ALU2y10BoMhQPuPC7eP+MB0cQE21Ygtc6DunoeGrXq4Lst3BzrvPz3E4XjswJfHcjTGDQ=="/>
-        </item>
-        <item>
-            <title>1.0</title>
-            <pubDate>Sun, 10 May 2026 18:24:49 +0200</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.0_b7.zip" length="1958073" type="application/octet-stream" sparkle:edSignature="6qIXwnGTC2h4w7U6mMc10G3IDuAw3WlQnvt8N0m+OMoOGOyT3hEogKyStbTsKBT5eLRVXt8h1TW5luU/b2LPDg=="/>
         </item>
     </channel>
 </rss>
