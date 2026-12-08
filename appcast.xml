@@ -3,6 +3,23 @@
     <channel>
         <title>ImproSounds</title>
         <item>
+            <title>1.2</title>
+            <pubDate>Tue, 08 Dec 2026 12:33:02 +0100</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Nouveautés de la version 1.2</h3>
+<ul>
+  <li><strong>Radio Ambiance</strong> : diffusez une musique d'avant ou d'après spectacle (Électro Jazz, Lounge, Funk, Électro, Dance, Groove, Latino, Rock ou artiste au choix) avec pré-chargement rapide, transitions fluides, fondu automatique au lancement d'un lecteur et envoi en 1 clic vers <em>Trouver des sons</em>.</li>
+  <li><strong>Mode édition &amp; studio audio</strong> : découpez sur la forme d'onde, normalisez le volume à -14 LUFS, détectez les doublons et renommez par lots directement dans vos dossiers.</li>
+  <li><strong>Analyse BPM &amp; Punch</strong> : détection automatique du tempo et de l'énergie, avec tri et filtres par colonnes.</li>
+  <li><strong>Trouver des sons (Freesound &amp; YouTube)</strong> : normalisation automatique en MP3 après enregistrement (-14 LUFS) et raccourcis clavier unifiés (<code>Espace</code>, <code>←</code>/<code>→</code> ±5 s, <code>R</code>, <code>S</code>).</li>
+  <li><strong>Ergonomie en régie</strong> : réorganisation des dossiers par glisser-déposer, réinitialisation complète de session (lecteurs et morceaux déjà lus), barre d'outils clarifiée et saut ±5 s harmonisé sur tous les lecteurs.</li>
+</ul>
+]]></description>
+            <enclosure url="https://impro-sounds.delcedo.com/ImproSounds_v1.2_b13.zip" length="5288879" type="application/octet-stream" sparkle:edSignature="bcZ6vvmWPgG/IuBjGkjKed/HFghcVbg2a8t9tktU5GTOMYgK8twSJefpVWE8sqe8ou+DFFNvLDo2EMgiUJdBBA=="/>
+        </item>
+        <item>
             <title>1.1</title>
             <pubDate>Tue, 08 Dec 2026 12:17:21 +0100</pubDate>
             <sparkle:version>12</sparkle:version>
@@ -17,14 +34,6 @@
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.1_b11.zip" length="4940924" type="application/octet-stream" sparkle:edSignature="JyI0oOywytS+liyWpAXDG8NQVqjBlrrtMjJePoDpmEFiD3IsujwvbbTOw3H41DOnctdeEpMJZb3EJ6/YFx9JCw=="/>
-        </item>
-        <item>
-            <title>1.1</title>
-            <pubDate>Sun, 06 Dec 2026 01:27:43 +0100</pubDate>
-            <sparkle:version>10</sparkle:version>
-            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://oversanne.github.io/impro-sounds-releases/ImproSounds_v1.1_b10.zip" length="4923139" type="application/octet-stream" sparkle:edSignature="dXIbHEhudWw5jLNfcqE7vsOrnEs8F3ESUl/AKDx4OjqQ7pIsyxm2P1fiOwcbrgKaZXG+oCkU8WD4vDdIoMleAw=="/>
         </item>
     </channel>
 </rss>
